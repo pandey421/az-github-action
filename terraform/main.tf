@@ -12,12 +12,14 @@ provider "azurerm" {
   features {}
 }
 
-/*data "azurerm_storage_account" "existing_sa" {
-  name                = "ashustorage"         # Exact name in Azure
-  resource_group_name = "ashu-resource-group" # RG where it lives
-}*/
+data "azurerm_storage_account" "existing_sa" {
+  name                = "blobstoragepractice21"     # Replace with your Storage Account name
+  resource_group_name = "github-rg"     # Replace with your Resource Group name
+}
 
-data "azurerm_linux_web_app" "existing_app" {
-  name                = "test-app-1"
-  resource_group_name = "rg-app-services"
+# 2. Create the NEW Container inside that Storage Account
+resource "azurerm_storage_container" "new_container" {
+  name                  = "app-data"                                # Your new container name
+  storage_account_id    = data.azurerm_storage_account.existing_sa.id
+  container_access_type = "private"                                 # Options: private, blob, container
 }
