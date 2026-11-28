@@ -11,7 +11,6 @@ terraform {
 
 provider "azurerm" {
   features {}
-  use_oidc = true
 }
 
 data "azurerm_storage_account" "existing_sa" {
