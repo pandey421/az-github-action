@@ -22,6 +22,6 @@ data "azurerm_storage_account" "existing_sa" {
 # 2. Create the NEW Container inside that Storage Account
 resource "azurerm_storage_container" "new_container" {
   name                  = "app-data"                                # Your new container name
-  storage_account_id    = data.azurerm_storage_account.existing_sa.id
+  storage_account_id    = data.azurerm_storage_account.existing_sa.name
   container_access_type = "private"                                 # Options: private, blob, container
 }
